@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Law of Sines: Ambiguous Case (SSA) — Acute Angle A</title>
+    <style>
+        /* Reset & Base Typography */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #1D3557;
+            --navy-light: #2B4C7E;
+            --teal: #0081A7;
+            --teal-dark: #006D77;
+            --teal-bg: #EBF7FA;
+            --coral: #F07167;
+            --coral-dark: #D9534F;
+            --coral-bg: #FDF0EF;
+            --amber: #E09F3E;
+            --amber-bg: #FEF7EC;
+            --emerald: #2A9D8F;
+            --emerald-bg: #EAF7F5;
+            --slate-bg: #F4F7FA;
+            --card-bg: #FFFFFF;
+            --border: #D8E2EC;
+            --text-muted: #52606D;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--slate-bg);
+            color: var(--navy);
+            overflow-x: hidden;
+        }
+
+        .math {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-style: italic;
+        }
+
+        .math-roman {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-style: normal;
+        }
+
+        /* Single-Screen App Shell */
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            min-height: 600px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+
+        /* Compact Header */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 18px;
+            box-shadow: 0 1px 3px rgba(29, 53, 87, 0.06);
+            flex-shrink: 0;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-case {
+            background: var(--teal-bg);
+            color: var(--teal-dark);
+            border: 1px solid rgba(0, 129, 167, 0.25);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .formula-pill {
+            font-size: 13.5px;
+            color: var(--navy);
+            background: var(--slate-bg);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        /* Main Side-by-Side Workspace (60% Left Canvas / 40% Right Panel) */
+        .workspace {
+            display: flex;
+            flex: 1;
+            gap: 14px;
+            min-height: 0; /* Critical for flex children to fit inside 100vh */
+        }
+
+        /* Left Panel: Interactive Diagram (60%) */
+        .canvas-panel {
+            flex: 0 0 60%;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(29, 53, 87, 0.06);
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .canvas-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 9px 14px;
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .swatch-line {
+            width: 16px;
+            height: 3px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .swatch-dashed {
+            width: 16px;
+            height: 0;
+            border-top: 2.5px dashed var(--teal-dark);
+            display: inline-block;
+        }
+
+        .canvas-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #FFFFFF;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .btn:hover {
+            background: #F0F4F8;
+            border-color: #BCCCDC;
+        }
+
+        .btn-primary {
+            background: var(--teal);
+            color: #FFFFFF;
+            border-color: var(--teal);
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            border-color: var(--teal-dark);
+        }
+
+        .btn-coral {
+            background: var(--coral);
+            color: #FFFFFF;
+            border-color: var(--coral);
+        }
+
+        .btn-coral:hover {
+            background: var(--coral-dark);
+            border-color: var(--coral-dark);
+        }
+
+        .canvas-container {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            min-height: 260px;
+            background: #FFFFFF;
+        }
+
+        #geometryCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            background: #F8FAFC;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .status-pill {
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        /* Right Panel: Controls & 2x2 Scenario Grid (40%) */
+        .controls-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .panel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 6px rgba(29, 53, 87, 0.05);
+            flex-shrink: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #EDF2F7;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .link-btn:hover {
+            color: var(--teal-dark);
+        }
+
+        /* Sliders */
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .slider-label-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .val-chip {
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chip-navy {
+            background: #EDF2F7;
+            color: var(--navy);
+        }
+
+        .chip-teal {
+            background: var(--teal-bg);
+            color: var(--teal-dark);
+        }
+
+        .chip-coral {
+            background: var(--coral-bg);
+            color: var(--coral-dark);
+        }
+
+        .snap-btn {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 109, 119, 0.35);
+            background: var(--teal-bg);
+            color: var(--teal-dark);
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .snap-btn:hover {
+            background: #D6EFF5;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #DCE4EC;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        #sideASlider::-webkit-slider-thumb {
+            background: var(--coral);
+        }
+
+        #sideBSlider::-webkit-slider-thumb {
+            background: var(--teal);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+
+        /* Live Calculation Readout Strip */
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #EDF2F7;
+        }
+
+        .metric-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Conclusion Callout */
+        .conclusion-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--teal-bg);
+            margin-top: 8px;
+        }
+
+        .count-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--teal);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .conclusion-text-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conclusion-heading {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .conclusion-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin-top: 1px;
+        }
+
+        /* 2x2 Scenario Grid Card */
+        .grid-card-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .scenario-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .scenario-btn:hover {
+            border-color: var(--teal);
+            background: #F8FCFD;
+        }
+
+        .scenario-btn.active {
+            border-color: var(--teal);
+            background: var(--teal-bg);
+            box-shadow: 0 0 0 2px rgba(0, 129, 167, 0.2);
+        }
+
+        .scenario-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .active-tag {
+            display: none;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: var(--teal);
+            color: #FFFFFF;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.03em;
+        }
+
+        .scenario-btn.active .active-tag {
+            display: inline-block;
+        }
+
+        .scenario-rule {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--coral-dark);
+            line-height: 1.3;
+            margin-top: 4px;
+        }
+
+        .scenario-result {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: underline;
+            text-decoration-color: var(--coral);
+            text-underline-offset: 2px;
+        }
+
+        /* Responsive fallback for narrow tablets/phones */
+        @media (max-width: 960px) {
+            .app-shell {
+                height: auto;
+                min-height: 100vh;
+            }
+            .workspace {
+                flex-direction: column;
+            }
+            .canvas-panel {
+                flex: none;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- Compact Top Bar -->
+    <header class="top-bar">
+        <div class="title-group">
+            <span class="badge-case">Case #2 • Acute SSA</span>
+            <h1 class="app-title">Law of Sines: Ambiguous Case Explorer</h1>
+        </div>
+        <div class="formula-pill">
+            Compare side <span class="math" style="color: var(--coral-dark); font-weight: 700;">a</span> to altitude
+            <span class="math" style="color: var(--teal-dark); font-weight: 700;">h = b <span class="math-roman">sin</span> A</span>
+        </div>
+    </header>
+
+    <!-- Main Side-by-Side Workspace -->
+    <div class="workspace">
+
+        <!-- LEFT PANEL (60%): Full-View Interactive Geometry Canvas -->
+        <section class="canvas-panel">
+            <div class="canvas-header">
+                <div class="legend-row">
+                    <span class="legend-item">
+                        <span class="swatch-line" style="background: var(--navy);"></span>
+                        Base Ray &amp; Angle <span class="math">A</span>
+                    </span>
+                    <span class="legend-item">
+                        <span class="swatch-line" style="background: var(--teal);"></span>
+                        Side <span class="math">b</span>
+                    </span>
+                    <span class="legend-item">
+                        <span class="swatch-dashed"></span>
+                        Height <span class="math">h = b <span class="math-roman">sin</span> A</span>
+                    </span>
+                    <span class="legend-item">
+                        <span class="swatch-line" style="background: var(--coral);"></span>
+                        Swinging Side <span class="math">a</span>
+                    </span>
+                </div>
+
+                <div class="canvas-actions">
+                    <button id="toggleArcBtn" type="button" class="btn">Show Full Circle</button>
+                    <button id="swingBtn" type="button" class="btn btn-primary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <span id="swingBtnText">Swing Side a</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="canvasWrapper" class="canvas-container">
+                <canvas id="geometryCanvas"></canvas>
+            </div>
+
+            <div class="canvas-footer">
+                <span>Click <strong>Swing Side a</strong> to animate side <span class="math">a</span> sweeping from vertex <span class="math">C</span>.</span>
+                <span id="triangleStatusBadge" class="status-pill" style="background: var(--emerald-bg); color: var(--emerald);">1 Right Triangle</span>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL (40%): Sliders, Live Readouts & 2x2 Scenario Cards -->
+        <aside class="controls-panel">
+
+            <!-- Sliders & Live Math Card -->
+            <div class="panel-card">
+                <div class="section-header">
+                    <span class="section-title">Given SSA Parameters</span>
+                    <button id="resetBtn" type="button" class="link-btn">Reset</button>
+                </div>
+
+                <div class="slider-group">
+                    <!-- Slider 1: Acute Angle A (15° to 75°) -->
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <label for="angleASlider">Acute Angle <span class="math">A</span></label>
+                            <span id="angleAVal" class="val-chip chip-navy">30°</span>
+                        </div>
+                        <input id="angleASlider" type="range" min="15" max="75" step="1" value="30">
+                    </div>
+
+                    <!-- Slider 2: Side b (5 to 15) -->
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <label for="sideBSlider">Adjacent Side <span class="math">b</span></label>
+                            <span id="sideBVal" class="val-chip chip-teal">10.0</span>
+                        </div>
+                        <input id="sideBSlider" type="range" min="5" max="15" step="0.5" value="10">
+                    </div>
+
+                    <!-- Slider 3: Side a (1 to 18) -->
+                    <div class="slider-row">
+                        <div class="slider-label-line">
+                            <label for="sideASlider">Opposite Side <span class="math" style="color: var(--coral-dark);">a</span></label>
+                            <div>
+                                <button id="snapHBtn" type="button" class="snap-btn" title="Set a equal to h = b sin A">Snap a = h</button>
+                                <span id="sideAVal" class="val-chip chip-coral">5.0</span>
+                            </div>
+                        </div>
+                        <input id="sideASlider" type="range" min="1" max="18" step="0.1" value="5">
+                    </div>
+                </div>
+
+                <!-- Live Calculated Values -->
+                <div class="metrics-strip">
+                    <div class="metric-box">
+                        <div class="metric-label">Altitude <span class="math">h = b <span class="math-roman">sin</span> A</span></div>
+                        <div id="readoutH" class="metric-value" style="color: var(--teal-dark);">5.00</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Side <span class="math">a</span></div>
+                        <div id="readoutA" class="metric-value" style="color: var(--coral-dark);">5.00</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Comparison</div>
+                        <div id="readoutCondition" class="metric-value math" style="color: var(--navy);">a = b <span class="math-roman">sin</span> A</div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Conclusion Box -->
+                <div id="conclusionBox" class="conclusion-banner">
+                    <div id="conclusionCount" class="count-badge">1</div>
+                    <div class="conclusion-text-wrap">
+                        <div id="conclusionTitle" class="conclusion-heading">1 Right Triangle Formed</div>
+                        <div id="conclusionDesc" class="conclusion-sub">Side <i>a</i> equals altitude <i>h</i>, touching the base ray at a 90° angle.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2x2 Worksheet Scenarios Card -->
+            <div class="panel-card grid-card-wrapper">
+                <div class="section-header">
+                    <span class="section-title">4 Acute Scenarios (Click to Load)</span>
+                    <span style="font-size: 11px; color: var(--text-muted);">&ang;<i>A</i> is acute</span>
+                </div>
+
+                <div class="scenario-grid">
+
+                    <!-- Case 1: a = b sin A -->
+                    <button id="card-case1" type="button" data-case="1" class="scenario-btn active">
+                        <div class="scenario-top">
+                            <svg width="96" height="54" viewBox="0 0 110 62" fill="none">
+                                <line x1="8" y1="52" x2="102" y2="52" stroke="#1D3557" stroke-width="1.4" stroke-dasharray="3 2"/>
+                                <polygon points="8,52 68,14 68,52" fill="#2A9D8F" fill-opacity="0.18"/>
+                                <line x1="8" y1="52" x2="68" y2="14" stroke="#0081A7" stroke-width="2"/>
+                                <line x1="68" y1="14" x2="68" y2="52" stroke="#F07167" stroke-width="2.2"/>
+                                <polyline points="61,52 61,45 68,45" stroke="#006D77" stroke-width="1.3"/>
+                            </svg>
+                            <span class="active-tag">Active</span>
+                        </div>
+                        <div>
+                            <div class="scenario-rule">If <span class="math">a = b <span class="math-roman">sin</span> A</span>,</div>
+                            <div class="scenario-result">1 right triangle</div>
+                        </div>
+                    </button>
+
+                    <!-- Case 2: a < b sin A -->
+                    <button id="card-case2" type="button" data-case="2" class="scenario-btn">
+                        <div class="scenario-top">
+                            <svg width="96" height="54" viewBox="0 0 110 62" fill="none">
+                                <line x1="8" y1="52" x2="102" y2="52" stroke="#1D3557" stroke-width="1.4" stroke-dasharray="3 2"/>
+                                <line x1="68" y1="14" x2="68" y2="52" stroke="#006D77" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+                                <path d="M 48 32 A 25 25 0 0 0 88 32" stroke="#F07167" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                                <line x1="8" y1="52" x2="68" y2="14" stroke="#0081A7" stroke-width="2"/>
+                                <line x1="68" y1="14" x2="60" y2="38" stroke="#F07167" stroke-width="2.2"/>
+                            </svg>
+                            <span class="active-tag">Active</span>
+                        </div>
+                        <div>
+                            <div class="scenario-rule">If <span class="math">a &lt; b <span class="math-roman">sin</span> A</span>,</div>
+                            <div class="scenario-result">0 triangles (no solution)</div>
+                        </div>
+                    </button>
+
+                    <!-- Case 3: a > b sin A and a >= b -->
+                    <button id="card-case3" type="button" data-case="3" class="scenario-btn">
+                        <div class="scenario-top">
+                            <svg width="96" height="54" viewBox="0 0 110 62" fill="none">
+                                <line x1="8" y1="52" x2="104" y2="52" stroke="#1D3557" stroke-width="1.4" stroke-dasharray="3 2"/>
+                                <polygon points="8,52 54,14 98,52" fill="#0081A7" fill-opacity="0.16"/>
+                                <line x1="54" y1="14" x2="54" y2="52" stroke="#006D77" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                                <line x1="8" y1="52" x2="54" y2="14" stroke="#0081A7" stroke-width="2"/>
+                                <line x1="54" y1="14" x2="98" y2="52" stroke="#F07167" stroke-width="2.2"/>
+                            </svg>
+                            <span class="active-tag">Active</span>
+                        </div>
+                        <div>
+                            <div class="scenario-rule">If <span class="math">a &gt; b <span class="math-roman">sin</span> A</span> &amp; <span class="math">a &ge; b</span>,</div>
+                            <div class="scenario-result">1 triangle</div>
+                        </div>
+                    </button>
+
+                    <!-- Case 4: a > b sin A and a < b -->
+                    <button id="card-case4" type="button" data-case="4" class="scenario-btn">
+                        <div class="scenario-top">
+                            <svg width="96" height="54" viewBox="0 0 110 62" fill="none">
+                                <line x1="8" y1="52" x2="104" y2="52" stroke="#1D3557" stroke-width="1.4" stroke-dasharray="3 2"/>
+                                <polygon points="8,52 66,14 45,52" fill="#E09F3E" fill-opacity="0.25"/>
+                                <polygon points="45,52 66,14 87,52" fill="#0081A7" fill-opacity="0.16"/>
+                                <line x1="66" y1="14" x2="66" y2="52" stroke="#006D77" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                                <line x1="8" y1="52" x2="66" y2="14" stroke="#0081A7" stroke-width="2"/>
+                                <line x1="66" y1="14" x2="45" y2="52" stroke="#E09F3E" stroke-width="1.9" stroke-dasharray="3 2"/>
+                                <line x1="66" y1="14" x2="87" y2="52" stroke="#F07167" stroke-width="2.2"/>
+                            </svg>
+                            <span class="active-tag">Active</span>
+                        </div>
+                        <div>
+                            <div class="scenario-rule">If <span class="math">a &gt; b <span class="math-roman">sin</span> A</span> &amp; <span class="math">a &lt; b</span>,</div>
+                            <div class="scenario-result">2 triangles (ambiguous)</div>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<script>
+    /**
+     * Law of Sines: Ambiguous Case (SSA) — Acute Angle A
+     * Self-contained interactive geometry visualizer with dynamic bounding-box scaling.
+     */
+    const state = {
+        angleADeg: 30,      // Acute angle A (15° to 75°)
+        sideB: 10.0,        // Adjacent side b (5 to 15)
+        sideA: 5.0,         // Opposite side a (1 to 18) — defaults to h = 10 * sin(30°) = 5.0
+        isSwinging: false,  // Animation toggle
+        swingPhase: 0,      // Swing phase angle
+        showFullArc: false  // Toggle between lower sweep arc and full circle
+    };
+
+    // DOM References
+    const canvas = document.getElementById('geometryCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+
+    const angleASlider = document.getElementById('angleASlider');
+    const sideBSlider = document.getElementById('sideBSlider');
+    const sideASlider = document.getElementById('sideASlider');
+
+    const angleAVal = document.getElementById('angleAVal');
+    const sideBVal = document.getElementById('sideBVal');
+    const sideAVal = document.getElementById('sideAVal');
+
+    const snapHBtn = document.getElementById('snapHBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const swingBtn = document.getElementById('swingBtn');
+    const swingBtnText = document.getElementById('swingBtnText');
+    const toggleArcBtn = document.getElementById('toggleArcBtn');
+
+    const readoutH = document.getElementById('readoutH');
+    const readoutA = document.getElementById('readoutA');
+    const readoutCondition = document.getElementById('readoutCondition');
+
+    const conclusionBox = document.getElementById('conclusionBox');
+    const conclusionCount = document.getElementById('conclusionCount');
+    const conclusionTitle = document.getElementById('conclusionTitle');
+    const conclusionDesc = document.getElementById('conclusionDesc');
+    const triangleStatusBadge = document.getElementById('triangleStatusBadge');
+
+    const scenarioCards = document.querySelectorAll('.scenario-btn');
+
+    // Tolerance for checking a = b sin A
+    const EPSILON = 0.06;
+
+    /**
+     * Computes exact geometric coordinates and classifies which of the 4 acute cases applies.
+     */
+    function analyzeGeometry() {
+        const radA = (state.angleADeg * Math.PI) / 180;
+        const h = state.sideB * Math.sin(radA);
+        const xC = state.sideB * Math.cos(radA);
+        const yC = h;
+
+        const a = state.sideA;
+        const b = state.sideB;
+        const diffH = a - h;
+
+        let caseNumber = 1;
+        let intersections = [];
+
+        if (Math.abs(diffH) <= EPSILON) {
+            // Case 1: a = b sin A (1 Right Triangle)
+            caseNumber = 1;
+            intersections = [xC];
+        } else if (a < h - EPSILON) {
+            // Case 2: a < b sin A (0 Triangles)
+            caseNumber = 2;
+            intersections = [];
+        } else if (a >= b - 0.001) {
+            // Case 3: a > b sin A and a >= b (1 Triangle)
+            caseNumber = 3;
+            const dx = Math.sqrt(Math.max(0, a * a - h * h));
+            intersections = [xC + dx];
+        } else {
+            // Case 4: b sin A < a < b (2 Triangles)
+            caseNumber = 4;
+            const dx = Math.sqrt(Math.max(0, a * a - h * h));
+            intersections = [xC + dx, xC - dx]; // [B1 (acute), B2 (obtuse)]
+        }
+
+        return { radA, h, xC, yC, a, b, caseNumber, intersections };
+    }
+
+    /**
+     * Updates numeric readouts, conclusion banner, and active 2x2 scenario card.
+     */
+    function updateUI() {
+        const geo = analyzeGeometry();
+
+        angleAVal.textContent = `${state.angleADeg}°`;
+        sideBVal.textContent = state.sideB.toFixed(1);
+        sideAVal.textContent = state.sideA.toFixed(1);
+
+        readoutH.textContent = geo.h.toFixed(2);
+        readoutA.textContent = geo.a.toFixed(2);
+
+        if (geo.caseNumber === 1) {
+            readoutCondition.innerHTML = 'a = b <span class="math-roman">sin</span> A';
+            conclusionBox.style.backgroundColor = 'var(--emerald-bg)';
+            conclusionCount.style.backgroundColor = 'var(--emerald)';
+            conclusionCount.textContent = '1';
+            conclusionTitle.textContent = '1 Right Triangle Formed';
+            conclusionDesc.innerHTML = `Since <i>a = b sin A</i> (${geo.a.toFixed(2)} &approx; ${geo.h.toFixed(2)}), side <i>a</i> meets the base ray at a 90&deg; right angle.`;
+            triangleStatusBadge.textContent = '1 Right Triangle';
+            triangleStatusBadge.style.backgroundColor = 'var(--emerald-bg)';
+            triangleStatusBadge.style.color = 'var(--emerald)';
+        } else if (geo.caseNumber === 2) {
+            readoutCondition.innerHTML = 'a &lt; b <span class="math-roman">sin</span> A';
+            conclusionBox.style.backgroundColor = 'var(--coral-bg)';
+            conclusionCount.style.backgroundColor = 'var(--coral-dark)';
+            conclusionCount.textContent = '0';
+            conclusionTitle.textContent = '0 Triangles (No Solution)';
+            conclusionDesc.innerHTML = `Since <i>a &lt; b sin A</i> (${geo.a.toFixed(2)} &lt; ${geo.h.toFixed(2)}), side <i>a</i> is too short to reach the horizontal base ray.`;
+            triangleStatusBadge.textContent = '0 Triangles (Too Short)';
+            triangleStatusBadge.style.backgroundColor = 'var(--coral-bg)';
+            triangleStatusBadge.style.color = 'var(--coral-dark)';
+        } else if (geo.caseNumber === 3) {
+            readoutCondition.innerHTML = 'a &gt; b <span class="math-roman">sin</span> A, a &ge; b';
+            conclusionBox.style.backgroundColor = 'var(--teal-bg)';
+            conclusionCount.style.backgroundColor = 'var(--teal)';
+            conclusionCount.textContent = '1';
+            conclusionTitle.textContent = '1 Triangle Formed';
+            conclusionDesc.innerHTML = `Since <i>a &ge; b</i> (${geo.a.toFixed(2)} &ge; ${geo.b.toFixed(2)}), swinging side <i>a</i> left crosses behind vertex <i>A</i>, leaving only 1 triangle.`;
+            triangleStatusBadge.textContent = '1 Triangle';
+            triangleStatusBadge.style.backgroundColor = 'var(--teal-bg)';
+            triangleStatusBadge.style.color = 'var(--teal-dark)';
+        } else {
+            readoutCondition.innerHTML = 'b <span class="math-roman">sin</span> A &lt; a &lt; b';
+            conclusionBox.style.backgroundColor = 'var(--amber-bg)';
+            conclusionCount.style.backgroundColor = 'var(--amber)';
+            conclusionCount.textContent = '2';
+            conclusionTitle.textContent = '2 Triangles (Ambiguous Case)';
+            conclusionDesc.innerHTML = `Since <i>b sin A &lt; a &lt; b</i> (${geo.h.toFixed(2)} &lt; ${geo.a.toFixed(2)} &lt; ${geo.b.toFixed(2)}), side <i>a</i> hits the ray twice: &triangle;<i>AB</i><sub>1</sub><i>C</i> &amp; &triangle;<i>AB</i><sub>2</sub><i>C</i>.`;
+            triangleStatusBadge.textContent = '2 Triangles (Ambiguous)';
+            triangleStatusBadge.style.backgroundColor = 'var(--amber-bg)';
+            triangleStatusBadge.style.color = '#B07419';
+        }
+
+        scenarioCards.forEach(card => {
+            const cardCase = Number(card.dataset.case);
+            if (cardCase === geo.caseNumber) {
+                card.classList.add('active');
+            } else {
+                card.classList.remove('active');
+            }
+        });
+    }
+
+    /**
+     * Resizes canvas to match container dimensions with crisp Retina/HiDPI support.
+     */
+    function resizeCanvas() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+    }
+
+    /**
+     * Renders the full geometric scene with dynamic bounding-box centering & scaling
+     * so vertex A, vertex C, altitude h, and side a are always 100% visible with generous padding.
+     */
+    function draw() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const W = rect.width;
+        const H = rect.height;
+
+        ctx.clearRect(0, 0, W, H);
+        drawBlueprintGrid(W, H);
+
+        const geo = analyzeGeometry();
+
+        // Compute exact logical bounding box of all visible features (origin at A = (0,0))
+        // Leftmost extent: 0 (or xC - a if full circle is enabled and extends left of A)
+        const minLogicalX = state.showFullArc ? Math.min(0, geo.xC - geo.a) : Math.min(0, geo.a > geo.b ? -1.5 : 0);
+        // Rightmost extent: max of base ray tip (xC + a + 2) or b + 3
+        const maxLogicalX = Math.max(geo.xC + geo.a + 2.2, geo.b + 2.5, 12);
+        // Bottommost extent: 0 (or yC - a if full circle dips below base ray)
+        const minLogicalY = state.showFullArc ? Math.min(0, geo.yC - geo.a) : Math.min(0, geo.yC - geo.a - 0.5);
+        // Topmost extent: yC (or yC + a if full circle extends above C)
+        const maxLogicalY = state.showFullArc ? Math.max(geo.yC, geo.yC + geo.a) : geo.yC;
+
+        const logicalSpanX = Math.max(1, maxLogicalX - minLogicalX);
+        const logicalSpanY = Math.max(1, maxLogicalY - minLogicalY);
+
+        // Generous pixel padding on all 4 sides so labels & vertices are never clipped
+        const padLeft = 52;
+        const padRight = 38;
+        const padTop = 44;
+        const padBottom = 46;
+
+        const availW = Math.max(120, W - padLeft - padRight);
+        const availH = Math.max(120, H - padTop - padBottom);
+
+        const scale = Math.min(availW / logicalSpanX, availH / logicalSpanY);
+
+        // Center the bounding box inside the padded viewport
+        const contentPxW = logicalSpanX * scale;
+        const contentPxH = logicalSpanY * scale;
+        const offsetX = padLeft + (availW - contentPxW) / 2;
+        const offsetY = padTop + (availH - contentPxH) / 2;
+
+        // Converters from math space (A at 0,0; +y upward) to canvas pixels
+        const toPxX = (lx) => offsetX + (lx - minLogicalX) * scale;
+        const toPxY = (ly) => offsetY + (maxLogicalY - ly) * scale;
+
+        const ax = toPxX(0);
+        const ay = toPxY(0);
+        const cx = toPxX(geo.xC);
+        const cy = toPxY(geo.yC);
+        const footX = cx;
+        const footY = ay;
+        const radiusPx = geo.a * scale;
+
+        // 1. Horizontal Base Ray from Vertex A
+        ctx.save();
+        if (geo.a > geo.b) {
+            // Faint dashed extension behind A to show why backward swing misses ray
+            ctx.beginPath();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#BCCCDC';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(Math.max(16, ax - 40), ay);
+            ctx.lineTo(ax, ay);
+            ctx.stroke();
+        }
+
+        const rayEndX = Math.min(W - 18, toPxX(maxLogicalX));
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#1D3557';
+        ctx.lineWidth = 2.2;
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(rayEndX, ay);
+        ctx.stroke();
+
+        // Ray arrowhead
+        ctx.beginPath();
+        ctx.fillStyle = '#1D3557';
+        ctx.moveTo(rayEndX + 5, ay);
+        ctx.lineTo(rayEndX - 5, ay - 4.5);
+        ctx.lineTo(rayEndX - 5, ay + 4.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Shade Valid Triangle(s)
+        if (geo.caseNumber === 1) {
+            const bx = toPxX(geo.intersections[0]);
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, ay);
+            ctx.lineTo(cx, cy);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(42, 157, 143, 0.16)';
+            ctx.fill();
+        } else if (geo.caseNumber === 3) {
+            const bx = toPxX(geo.intersections[0]);
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, ay);
+            ctx.lineTo(cx, cy);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(0, 129, 167, 0.15)';
+            ctx.fill();
+        } else if (geo.caseNumber === 4) {
+            const b1x = toPxX(geo.intersections[0]); // Acute intersection
+            const b2x = toPxX(geo.intersections[1]); // Obtuse intersection
+
+            // Larger acute region B2 - B1 - C
+            ctx.beginPath();
+            ctx.moveTo(b2x, ay);
+            ctx.lineTo(b1x, ay);
+            ctx.lineTo(cx, cy);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(0, 129, 167, 0.14)';
+            ctx.fill();
+
+            // Inner obtuse triangle A - B2 - C
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(b2x, ay);
+            ctx.lineTo(cx, cy);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(224, 159, 62, 0.24)';
+            ctx.fill();
+        }
+
+        // 3. Swing Arc / Circle centered at C of radius a
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(240, 113, 103, 0.55)';
+        ctx.lineWidth = 1.6;
+        if (state.showFullArc) {
+            ctx.arc(cx, cy, radiusPx, 0, Math.PI * 2);
+        } else {
+            const halfSpan = Math.min(Math.PI * 0.72, 1.15);
+            ctx.arc(cx, cy, radiusPx, Math.PI / 2 - halfSpan, Math.PI / 2 + halfSpan);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Vertical Dashed Altitude h = b sin A
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#006D77';
+        ctx.lineWidth = 2;
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(footX, footY);
+        ctx.stroke();
+
+        // Right-angle box at foot of altitude
+        const sq = Math.min(10, Math.max(6, (ay - cy) * 0.12));
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#006D77';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(footX - sq, footY - sq, sq, sq);
+
+        // Altitude label
+        ctx.fillStyle = '#006D77';
+        ctx.font = 'italic 700 13px "Times New Roman", Georgia, serif';
+        ctx.fillText(`h = ${geo.h.toFixed(2)}`, footX + 8, (cy + footY) / 2 + 4);
+        ctx.restore();
+
+        // 5. Angle A Sector Arc & Label
+        ctx.save();
+        const arcR = Math.min(32, geo.b * scale * 0.28);
+        ctx.beginPath();
+        ctx.strokeStyle = '#1D3557';
+        ctx.lineWidth = 1.8;
+        ctx.arc(ax, ay, arcR, -geo.radA, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1D3557';
+        ctx.font = '700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const midAng = -geo.radA / 2;
+        ctx.fillText(
+            `${state.angleADeg}°`,
+            ax + (arcR + 8) * Math.cos(midAng),
+            ay + (arcR + 8) * Math.sin(midAng) + 4
+        );
+        ctx.restore();
+
+        // 6. Side b (Segment AC)
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = '#0081A7';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#006D77';
+        ctx.font = 'italic 700 14px "Times New Roman", Georgia, serif';
+        ctx.fillText(`b = ${geo.b.toFixed(1)}`, (ax + cx) / 2 - 46, (ay + cy) / 2 - 8);
+        ctx.restore();
+
+        // 7. Side a (Static Solution Positions + Swinging Rod if Animating)
+        if (state.isSwinging) {
+            drawStaticSideA(geo, cx, cy, ay, toPxX, radiusPx, true);
+
+            const swingAngle = Math.PI / 2 + Math.sin(state.swingPhase) * 1.15;
+            const tipX = cx + radiusPx * Math.cos(swingAngle);
+            const tipY = cy + radiusPx * Math.sin(swingAngle);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = '#F07167';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.fillStyle = '#D9534F';
+            ctx.arc(tipX, tipY, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#D9534F';
+            ctx.font = 'italic 700 14px "Times New Roman", Georgia, serif';
+            ctx.fillText(`a = ${geo.a.toFixed(1)}`, (cx + tipX) / 2 + 8, (cy + tipY) / 2);
+            ctx.restore();
+        } else {
+            drawStaticSideA(geo, cx, cy, ay, toPxX, radiusPx, false);
+        }
+
+        // 8. Vertices A, C, and Intersections B / B1 / B2
+        drawVertex(ax, ay, '#1D3557', 'A', -16, 16);
+        drawVertex(cx, cy, '#1D3557', 'C', -5, -11);
+
+        if (geo.caseNumber === 1 || geo.caseNumber === 3) {
+            const bx = toPxX(geo.intersections[0]);
+            drawVertex(bx, ay, '#D9534F', 'B', -4, 19);
+        } else if (geo.caseNumber === 4) {
+            const b1x = toPxX(geo.intersections[0]);
+            const b2x = toPxX(geo.intersections[1]);
+            drawVertex(b1x, ay, '#0081A7', 'B₁', -6, 19);
+            drawVertex(b2x, ay, '#B07419', 'B₂', -8, 19);
+        }
+    }
+
+    /**
+     * Draws static resting position(s) of side a for each of the 4 cases.
+     */
+    function drawStaticSideA(geo, cx, cy, ay, toPxX, radiusPx, subtle) {
+        ctx.save();
+        const alpha = subtle ? 0.35 : 1.0;
+
+        if (geo.caseNumber === 2) {
+            // 0 Triangles: angle side a slightly left so it doesn't overlap vertical altitude h
+            const dangleAngle = Math.PI / 2 + 0.32;
+            const endX = cx + radiusPx * Math.cos(dangleAngle);
+            const endY = cy + radiusPx * Math.sin(dangleAngle);
+
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(240, 113, 103, ${alpha})`;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(217, 83, 79, ${alpha})`;
+            ctx.arc(endX, endY, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!subtle) {
+                ctx.fillStyle = '#D9534F';
+                ctx.font = 'italic 700 14px "Times New Roman", Georgia, serif';
+                ctx.fillText(`a = ${geo.a.toFixed(1)}`, (cx + endX) / 2 - 48, (cy + endY) / 2 + 4);
+            }
+        } else if (geo.caseNumber === 1 || geo.caseNumber === 3) {
+            const bx = toPxX(geo.intersections[0]);
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(240, 113, 103, ${alpha})`;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(bx, ay);
+            ctx.stroke();
+
+            if (!subtle) {
+                ctx.fillStyle = '#D9534F';
+                ctx.font = 'italic 700 14px "Times New Roman", Georgia, serif';
+                const xOff = geo.caseNumber === 1 ? -52 : 10;
+                ctx.fillText(`a = ${geo.a.toFixed(1)}`, (cx + bx) / 2 + xOff, (cy + ay) / 2);
+            }
+        } else if (geo.caseNumber === 4) {
+            const b1x = toPxX(geo.intersections[0]);
+            const b2x = toPxX(geo.intersections[1]);
+
+            // CB2 (obtuse triangle side a)
+            ctx.beginPath();
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = `rgba(224, 159, 62, ${alpha})`;
+            ctx.lineWidth = 2.6;
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(b2x, ay);
+            ctx.stroke();
+
+            // CB1 (acute triangle side a)
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = `rgba(240, 113, 103, ${alpha})`;
+            ctx.lineWidth = 3;
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(b1x, ay);
+            ctx.stroke();
+
+            if (!subtle) {
+                ctx.fillStyle = '#D9534F';
+                ctx.font = 'italic 700 14px "Times New Roman", Georgia, serif';
+                ctx.fillText(`a = ${geo.a.toFixed(1)}`, (cx + b1x) / 2 + 10, (cy + ay) / 2);
+
+                ctx.fillStyle = '#B07419';
+                ctx.fillText(`a`, (cx + b2x) / 2 - 14, (cy + ay) / 2);
+            }
+        }
+        ctx.restore();
+    }
+
+    /**
+     * Draws a vertex dot with white halo and math label.
+     */
+    function drawVertex(x, y, color, label, ox, oy) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.fillStyle = color;
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        ctx.font = 'italic 700 15px "Times New Roman", Georgia, serif';
+        ctx.fillText(label, x + ox, y + oy);
+        ctx.restore();
+    }
+
+    /**
+     * Draws subtle background coordinate grid lines.
+     */
+    function drawBlueprintGrid(W, H) {
+        ctx.save();
+        ctx.strokeStyle = '#F0F4F8';
+        ctx.lineWidth = 1;
+        const step = 28;
+        for (let x = 0; x < W; x += step) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+            ctx.stroke();
+        }
+        for (let y = 0; y < H; y += step) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    /**
+     * Smooth swing animation loop.
+     */
+    function animate() {
+        if (state.isSwinging) {
+            state.swingPhase += 0.032;
+            draw();
+            requestAnimationFrame(animate);
+        }
+    }
+
+    /**
+     * Loads clean example values for each of the 4 scenarios.
+     * With A = 30° and b = 10.0, altitude h = 10 * sin(30°) = 5.0.
+     */
+    function loadScenarioPreset(caseNum) {
+        state.angleADeg = 30;
+        state.sideB = 10.0;
+
+        if (caseNum === 1) {
+            state.sideA = 5.0;   // a = h -> 1 right triangle
+        } else if (caseNum === 2) {
+            state.sideA = 3.2;   // a < h -> 0 triangles
+        } else if (caseNum === 3) {
+            state.sideA = 12.0;  // a >= b -> 1 triangle
+        } else if (caseNum === 4) {
+            state.sideA = 7.2;   // h < a < b -> 2 triangles
+        }
+
+        angleASlider.value = state.angleADeg;
+        sideBSlider.value = state.sideB;
+        sideASlider.value = state.sideA;
+
+        updateUI();
+        draw();
+    }
+
+    // Event Listeners
+    angleASlider.addEventListener('input', (e) => {
+        state.angleADeg = Number(e.target.value);
+        updateUI();
+        draw();
+    });
+
+    sideBSlider.addEventListener('input', (e) => {
+        state.sideB = Number(e.target.value);
+        updateUI();
+        draw();
+    });
+
+    sideASlider.addEventListener('input', (e) => {
+        state.sideA = Number(e.target.value);
+        updateUI();
+        draw();
+    });
+
+    snapHBtn.addEventListener('click', () => {
+        const radA = (state.angleADeg * Math.PI) / 180;
+        const exactH = Number((state.sideB * Math.sin(radA)).toFixed(1));
+        state.sideA = exactH;
+        sideASlider.value = exactH;
+        updateUI();
+        draw();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        state.isSwinging = false;
+        swingBtnText.textContent = 'Swing Side a';
+        swingBtn.className = 'btn btn-primary';
+        loadScenarioPreset(1);
+    });
+
+    swingBtn.addEventListener('click', () => {
+        state.isSwinging = !state.isSwinging;
+        if (state.isSwinging) {
+            swingBtnText.textContent = 'Pause Swing';
+            swingBtn.className = 'btn btn-coral';
+            requestAnimationFrame(animate);
+        } else {
+            swingBtnText.textContent = 'Swing Side a';
+            swingBtn.className = 'btn btn-primary';
+            draw();
+        }
+    });
+
+    toggleArcBtn.addEventListener('click', () => {
+        state.showFullArc = !state.showFullArc;
+        toggleArcBtn.textContent = state.showFullArc ? 'Show Lower Arc' : 'Show Full Circle';
+        draw();
+    });
+
+    scenarioCards.forEach(card => {
+        card.addEventListener('click', () => {
+            loadScenarioPreset(Number(card.dataset.case));
+        });
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    window.onload = function () {
+        updateUI();
+        resizeCanvas();
+    };
+</script>
+</body>
+</html>
