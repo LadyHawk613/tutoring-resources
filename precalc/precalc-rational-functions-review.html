@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precalculus Review — Graphing Rational Functions</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#182238;--muted:#61708a;--line:#dce3ef;--accent:#3457c5;--accent2:#eaf0ff;--good:#16794b;--warn:#9b5a08;--shadow:0 8px 24px rgba(27,45,85,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#172b62,#3457c5);color:white;padding:28px 22px 24px}
+header .wrap,main{max-width:1180px;margin:auto}h1{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.15;margin:0 0 8px}header p{margin:0;color:#e1e8ff;max-width:780px}
+main{padding:22px 18px 48px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+#search{flex:1;min-width:210px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:white;color:var(--ink)}
+.progress{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px;align-items:start}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:9px 10px;border-radius:9px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button:hover{background:#f0f3fa}nav button.active{background:var(--accent2);color:var(--accent);font-weight:700}
+nav button .num{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:7px;border-radius:7px;background:#edf0f6;color:#56627a;font-size:.78rem}
+nav button.active .num{background:var(--accent);color:white}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:var(--shadow);min-height:560px}
+.topic-kicker{color:var(--accent);font-weight:750;text-transform:uppercase;letter-spacing:.08em;font-size:.76rem}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:5px 0 18px}
+h3{font-size:1.08rem;margin:24px 0 8px}
+p{margin:9px 0}ul,ol{padding-left:1.35rem}li{margin:5px 0}
+.math{font-family:Cambria,"Times New Roman",serif;font-size:1.12rem;background:#f5f7fc;border-left:3px solid #9aafea;padding:10px 14px;margin:10px 0;border-radius:0 9px 9px 0;overflow-x:auto}
+.callout{padding:12px 14px;border-radius:10px;background:#edf8f2;border:1px solid #ccebd9;margin:14px 0}
+.warning{background:#fff7e9;border-color:#f1dfbd}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f4f6fb}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:700;background:#eaf0ff;color:#2949a8}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+button.action{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font:inherit;cursor:pointer}
+button.action.primary{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #91a9ff;outline-offset:2px}
+.quiz{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.quiz label{display:block;margin:7px 0;cursor:pointer}.feedback{margin-top:9px;font-weight:650}
+footer{color:var(--muted);font-size:.88rem;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}nav button{min-width:175px;white-space:nowrap}article{min-height:0}}
+@media print{header{background:#172b62!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,nav,.actions{display:none!important}.layout{display:block}article{box-shadow:none;border:0}.topic{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Precalculus: Graphing Rational Functions</h1>
+<p>An interactive review sheet with 18 topic tabs. Use the topic menu, search for a concept, and work through the examples before graphing.</p>
+</div></header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search topics or key terms…" aria-label="Search topics">
+<div class="progress" id="progress">Topic 1 of 18</div>
+</div>
+<div class="layout">
+<nav id="tabs" aria-label="Review topics"></nav>
+<article id="content" aria-live="polite"></article>
+</div>
+<footer>Study tip: factor first, keep the original domain restrictions, and distinguish canceled factors (holes) from uncanceled denominator factors (vertical asymptotes).</footer>
+</main>
+<script>
+const topics = [
+{title:"The order for analyzing a rational function",body:`
+<p>A rational function is a quotient of two polynomials:</p><div class="math">f(x) = P(x) / Q(x), where Q(x) ≠ 0</div>
+<p>Analyze the equation algebraically before sketching. Follow this order every time:</p>
+<ol><li>Factor the numerator and denominator completely.</li><li>Find domain restrictions from the <strong>original denominator</strong>.</li><li>Identify holes from common factors that cancel.</li><li>Find vertical asymptotes from denominator factors that remain.</li><li>Find x-intercepts from numerator factors that remain.</li><li>Find the y-intercept by evaluating f(0), if defined.</li><li>Find the horizontal, slant, or polynomial asymptote.</li><li>Determine end behavior and behavior on both sides of each vertical asymptote.</li><li>Find extra points or use a sign chart if needed.</li><li>Sketch and label all features.</li></ol>
+<div class="callout"><strong>Big idea:</strong> Factoring is the first step because it reveals holes, vertical asymptotes, and intercepts.</div>`},
+{title:"Domain",body:`
+<p>The domain is the set of all allowed x-values. A denominator can never equal zero.</p>
+<h3>How to find the domain</h3><ol><li>Use the original denominator.</li><li>Set it equal to zero.</li><li>Solve and exclude every resulting x-value.</li></ol>
+<div class="math">f(x) = (x + 2)/(x² − 9)</div><div class="math">x² − 9 = (x − 3)(x + 3) = 0<br>x = 3 or x = −3</div>
+<p><strong>Domain:</strong> (−∞, −3) ∪ (−3, 3) ∪ (3, ∞)</p>
+<div class="callout warning"><strong>Remember:</strong> A restriction remains even if its factor later cancels. A canceled factor creates a hole; it does not return to the domain.</div>`},
+{title:"Vertical asymptotes (VA)",body:`
+<p>A vertical asymptote is a vertical line the graph approaches as the function grows without bound in magnitude.</p>
+<h3>How to find a VA</h3><ol><li>Factor numerator and denominator.</li><li>Cancel common factors.</li><li>Set the <strong>remaining denominator</strong> equal to zero.</li><li>Solve for x.</li></ol>
+<div class="math">f(x) = [(x − 2)(x + 3)] / [(x − 2)(x − 5)]</div>
+<p>Cancel (x − 2). The simplified expression is (x + 3)/(x − 5), with x ≠ 2, 5.</p>
+<div class="math">x − 5 = 0 → x = 5</div><p><span class="pill">Vertical asymptote: x = 5</span></p>
+<div class="callout warning">A canceled factor creates a hole, not a vertical asymptote. A remaining denominator zero creates a vertical asymptote.</div>`},
+{title:"Holes (removable discontinuities)",body:`
+<p>A hole is a missing point caused by a common factor in the numerator and denominator that cancels.</p>
+<h3>How to find a hole</h3><ol><li>Factor numerator and denominator.</li><li>Cancel the common factor.</li><li>Set the canceled factor equal to zero to find the hole's x-coordinate.</li><li>Substitute that x-value into the simplified function to find its y-coordinate.</li></ol>
+<div class="math">f(x) = [(x − 2)(x + 3)] / [(x − 2)(x − 5)]</div>
+<p>The canceled factor gives x = 2. Substitute into the simplified function:</p>
+<div class="math">y = (2 + 3)/(2 − 5) = −5/3</div>
+<p><span class="pill">Hole: (2, −5/3)</span></p>
+<div class="callout warning"><strong>Common mistake:</strong> Use the simplified function to calculate the y-coordinate. The original function is undefined at the hole.</div>`},
+{title:"X-intercepts (zeros)",body:`
+<p>An x-intercept occurs where the graph meets the x-axis, so y = 0.</p>
+<h3>How to find x-intercepts</h3><ol><li>Factor the numerator and denominator.</li><li>Set the <strong>uncanceled numerator</strong> equal to zero.</li><li>Solve for x and write each intercept as (x, 0).</li></ol>
+<div class="math">f(x) = [(x − 4)(x + 2)] / [(x − 3)(x + 5)]</div>
+<div class="math">(x − 4)(x + 2) = 0<br>x = 4 or x = −2</div>
+<p><span class="pill">X-intercepts: (4, 0) and (−2, 0)</span></p>
+<div class="callout warning">A zero from a canceled factor is a hole, not an x-intercept.</div>`},
+{title:"Y-intercept",body:`
+<p>The y-intercept is where the graph meets the y-axis, so x = 0.</p>
+<h3>How to find it</h3><p>Substitute x = 0 into the original function and simplify.</p>
+<div class="math">f(x) = (x + 4)/(x − 2)<br>f(0) = (0 + 4)/(0 − 2) = −2</div>
+<p><span class="pill">Y-intercept: (0, −2)</span></p>
+<div class="callout warning">If the original denominator is zero at x = 0, there is no y-intercept.</div>`},
+{title:"Horizontal asymptotes (HA)",body:`
+<p>Compare the degrees (highest powers) of the numerator and denominator. Let n = numerator degree and m = denominator degree.</p>
+<table><tr><th>Degree comparison</th><th>Horizontal asymptote</th></tr><tr><td>n &lt; m</td><td>y = 0</td></tr><tr><td>n = m</td><td>y = ratio of leading coefficients</td></tr><tr><td>n &gt; m</td><td>No horizontal asymptote</td></tr></table>
+<h3>Examples</h3><p><strong>Smaller numerator degree:</strong></p><div class="math">f(x) = (3x + 2)/(x² + 4) → HA: y = 0</div>
+<p><strong>Equal degrees:</strong></p><div class="math">f(x) = (6x² + 3)/(2x² − 5) → HA: y = 6/2 = 3</div>
+<p><strong>Numerator degree greater:</strong> No horizontal asymptote. If it is exactly one degree greater, check for a slant asymptote.</p>
+<div class="callout warning">Compare degrees using the original numerator and denominator, before canceling common factors. Cancellation does not change end behavior.</div>`},
+{title:"Slant (oblique) asymptotes",body:`
+<p>A slant asymptote occurs when the numerator's degree is exactly one greater than the denominator's degree.</p>
+<h3>How to find it</h3><p>Use polynomial long division. The quotient (without the remainder) is the slant asymptote.</p>
+<div class="math">(x² + 2x + 3)/(x + 1) = x + 1 + 2/(x + 1)</div>
+<p>As x approaches positive or negative infinity, the remainder term approaches zero.</p>
+<p><span class="pill">Slant asymptote: y = x + 1</span></p>
+<div class="callout">A rational function can cross its slant asymptote. An asymptote describes behavior, not an absolute barrier.</div>
+<p>If the numerator degree is more than one greater than the denominator degree, long division gives a higher-degree polynomial asymptote.</p>`},
+{title:"End behavior",body:`
+<p>End behavior describes what happens to f(x) as x → ∞ and x → −∞. The horizontal or polynomial asymptote usually tells you the end behavior.</p>
+<table><tr><th>Asymptote</th><th>End behavior</th></tr><tr><td>y = 0</td><td>Approaches the x-axis</td></tr><tr><td>y = 3</td><td>Approaches y = 3</td></tr><tr><td>y = x + 1</td><td>Approaches the line y = x + 1</td></tr><tr><td>y = −2x + 4</td><td>Approaches the line y = −2x + 4</td></tr></table>
+<div class="math">f(x) = (2x + 1)/(x − 3)</div>
+<p>The degrees are equal, so the horizontal asymptote is y = 2. Therefore:</p>
+<div class="math">As x → ∞, f(x) → 2<br>As x → −∞, f(x) → 2</div>
+<div class="callout warning">An asymptote describes what the graph approaches. A graph can cross a horizontal or slant asymptote.</div>`},
+{title:"Behavior near vertical asymptotes",body:`
+<p>At a vertical asymptote, determine what happens from the left and from the right. The graph may approach +∞ on one side and −∞ on the other.</p>
+<div class="math">f(x) = 1/(x − 2), with VA x = 2</div>
+<div class="math">As x → 2⁻, f(x) → −∞<br>As x → 2⁺, f(x) → +∞</div>
+<p>The superscript − means approach from the left; + means approach from the right.</p>
+<h3>How to determine the direction</h3><ol><li>Find the vertical asymptote.</li><li>Choose a test x-value just to its left.</li><li>Choose a test x-value just to its right.</li><li>Substitute each into the function and inspect the sign and size.</li></ol>
+<p>A sign chart or calculator table can help. Test values should be close to the asymptote but not equal to it.</p>`},
+{title:"Sign charts",body:`
+<p>A sign chart shows where a rational function is positive (above the x-axis) or negative (below the x-axis). It also helps identify branch behavior between discontinuities.</p>
+<div class="math">f(x) = (x − 2)/(x + 3)</div>
+<p>Critical values: x = 2 (zero) and x = −3 (undefined). These split the number line into three intervals.</p>
+<table><tr><th>Interval</th><th>Test value</th><th>Sign</th></tr><tr><td>(−∞, −3)</td><td>−4</td><td>Positive</td></tr><tr><td>(−3, 2)</td><td>0</td><td>Negative</td></tr><tr><td>(2, ∞)</td><td>3</td><td>Positive</td></tr></table>
+<p>Therefore f(x) &gt; 0 on (−∞, −3) and (2, ∞); f(x) &lt; 0 on (−3, 2).</p>
+<div class="callout">To make a sign chart, mark every real zero and every denominator zero, test one value in each interval, and record the sign.</div>`},
+{title:"Multiplicity of zeros",body:`
+<p>The multiplicity is the exponent on a factor. It helps predict how the graph behaves at an x-intercept.</p>
+<table><tr><th>Multiplicity</th><th>Typical behavior</th></tr><tr><td>1 (odd)</td><td>Crosses the x-axis</td></tr><tr><td>2 (even)</td><td>Touches the axis and turns around</td></tr><tr><td>3 (odd)</td><td>Crosses with a flatter shape</td></tr><tr><td>4 (even)</td><td>Touches and turns with a flatter shape</td></tr></table>
+<div class="math">f(x) = [(x − 2)²(x + 3)]/(x − 5)</div>
+<ul><li>x = 2 has multiplicity 2: the graph touches and turns.</li><li>x = −3 has multiplicity 1: the graph crosses.</li></ul>
+<p>These behaviors assume the zero is not canceled by a denominator factor.</p>`},
+{title:"Symmetry: even and odd",body:`
+<p>Test symmetry by replacing every x with −x.</p>
+<table><tr><th>Type</th><th>Test</th><th>Symmetry</th></tr><tr><td>Even</td><td>f(−x) = f(x)</td><td>y-axis</td></tr><tr><td>Odd</td><td>f(−x) = −f(x)</td><td>Origin</td></tr><tr><td>Neither</td><td>Neither equality works</td><td>Neither</td></tr></table>
+<div class="math">f(x) = x/(x² + 1)<br>f(−x) = −x/(x² + 1) = −f(x)</div>
+<p>Therefore, the function is odd and has origin symmetry.</p>
+<div class="callout warning">The domain must also be symmetric about zero for a function to be even or odd.</div>`},
+{title:"Range",body:`
+<p>The range is the set of all possible y-values. One algebraic method is to replace f(x) with y, solve for x, and determine which y-values are allowed.</p>
+<div class="math">y = (x + 1)/(x − 2)</div>
+<p>Multiply and solve for x:</p>
+<div class="math">y(x − 2) = x + 1<br>xy − 2y = x + 1<br>x(y − 1) = 2y + 1<br>x = (2y + 1)/(y − 1)</div>
+<p>The expression for x is undefined when y − 1 = 0, so y ≠ 1.</p>
+<p><strong>Range:</strong> (−∞, 1) ∪ (1, ∞)</p>
+<div class="callout warning">A horizontal asymptote is not automatically excluded from the range. Some rational functions cross their horizontal asymptotes. Also check for y-values missing because of holes.</div>`},
+{title:"Complete worked example",body:`
+<p>Analyze the function below from start to finish.</p>
+<div class="math">f(x) = (x² − x − 6)/(x² − 4x + 3)</div>
+<h3>1. Factor</h3><div class="math">f(x) = [(x − 3)(x + 2)]/[(x − 3)(x − 1)]</div>
+<h3>2. Domain</h3><p>x ≠ 3 and x ≠ 1.</p>
+<h3>3. Simplify and find the hole</h3><div class="math">f(x) = (x + 2)/(x − 1), with x ≠ 1, 3</div><p>Canceled factor x − 3 gives x = 3. Substitute into the simplified function: y = (3 + 2)/(3 − 1) = 5/2. Hole: (3, 5/2).</p>
+<h3>4. Vertical asymptote</h3><p>Remaining denominator x − 1 = 0, so VA: x = 1.</p>
+<h3>5. X-intercept</h3><p>Remaining numerator x + 2 = 0, so (−2, 0).</p>
+<h3>6. Y-intercept</h3><p>f(0) = 2/(−1) = −2, so (0, −2).</p>
+<h3>7. Horizontal asymptote</h3><p>Degrees are equal; leading coefficient ratio is 1/1. HA: y = 1.</p>
+<h3>8. End behavior and range</h3><p>As x → ±∞, f(x) → 1. The simplified function never equals 1, and the hole removes y = 5/2. Range: y ≠ 1 and y ≠ 5/2.</p>
+<div class="callout"><strong>Final feature list:</strong> Domain x ≠ 1, 3; VA x = 1; HA y = 1; x-intercept (−2, 0); y-intercept (0, −2); hole (3, 5/2).</div>`},
+{title:"Master formula reference",body:`
+<p>Use this table as a quick memory check before a test.</p>
+<table><tr><th>Feature</th><th>How to find it</th></tr><tr><td>Domain</td><td>Original denominator ≠ 0</td></tr><tr><td>Vertical asymptote</td><td>Set uncanceled denominator factor = 0</td></tr><tr><td>Hole x-coordinate</td><td>Set canceled factor = 0</td></tr><tr><td>Hole y-coordinate</td><td>Substitute into simplified function</td></tr><tr><td>X-intercept</td><td>Set uncanceled numerator = 0</td></tr><tr><td>Y-intercept</td><td>Evaluate f(0), if defined</td></tr><tr><td>Horizontal asymptote</td><td>Compare polynomial degrees</td></tr><tr><td>Slant asymptote</td><td>Long division if numerator degree is one greater</td></tr><tr><td>End behavior</td><td>Use horizontal or polynomial asymptote</td></tr><tr><td>Range</td><td>Set y = f(x), solve for x, find forbidden y-values</td></tr><tr><td>Positive/negative intervals</td><td>Sign chart</td></tr><tr><td>Symmetry</td><td>Compare f(−x) with f(x) and −f(x)</td></tr><tr><td>Crossing/touching</td><td>Check zero multiplicity</td></tr></table>`},
+{title:"Common exam mistakes",body:`
+<ul><li><strong>Forgetting canceled factors:</strong> canceled factors still create domain restrictions and holes.</li><li><strong>Confusing holes with VAs:</strong> canceled factor = hole; remaining denominator zero = vertical asymptote.</li><li><strong>Using the wrong function for a hole:</strong> use the simplified function to calculate its y-coordinate.</li><li><strong>Assuming an HA cannot be crossed:</strong> a graph can cross a horizontal or slant asymptote.</li><li><strong>Forgetting the y-intercept:</strong> substitute zero into the original function if it is defined there.</li><li><strong>Assuming both sides of a VA go the same direction:</strong> one side can approach +∞ and the other −∞.</li><li><strong>Canceling a factor and forgetting its restriction:</strong> keep the original excluded x-values in the domain.</li><li><strong>Using only the asymptotes to sketch:</strong> include intercepts, holes, signs, and one-sided behavior too.</li></ul>
+<div class="callout warning"><strong>Exam habit:</strong> Write the domain restrictions before canceling anything. This prevents one of the most common rational-function errors.</div>`}
+];
+
+const nav=document.getElementById('tabs'), content=document.getElementById('content'), progress=document.getElementById('progress'), search=document.getElementById('search');
+let current=0, filtered=topics.map((_,i)=>i);
+function renderNav(){
+ nav.innerHTML='';
+ filtered.forEach((idx,pos)=>{
+  const b=document.createElement('button'); b.type='button'; b.className=idx===current?'active':'';
+  b.innerHTML=`<span class="num">${idx+1}</span>${topics[idx].title}`;
+  b.addEventListener('click',()=>show(idx)); nav.appendChild(b);
+ });
+}
+function show(idx){
+ current=idx; renderNav();
+ const t=topics[idx];
+ content.innerHTML=`<div class="topic-kicker">Topic ${idx+1} of 18</div><h2>${t.title}</h2><div class="topic">${t.body}</div>
+ <div class="actions"><button class="action" id="prev">← Previous</button><button class="action primary" id="next">Next topic →</button><button class="action" id="print">Print this review</button></div>`;
+ progress.textContent=`Topic ${idx+1} of 18`;
+ document.getElementById('prev').disabled=idx===0;
+ document.getElementById('next').disabled=idx===topics.length-1;
+ document.getElementById('prev').addEventListener('click',()=>show(idx-1));
+ document.getElementById('next').addEventListener('click',()=>show(idx+1));
+ document.getElementById('print').addEventListener('click',()=>window.print());
+}
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ filtered=topics.map((t,i)=>({t,i})).filter(x=>(x.t.title+' '+x.t.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q)).map(x=>x.i);
+ if(!filtered.includes(current) && filtered.length) current=filtered[0];
+ renderNav();
+ if(filtered.length){show(current)}else{content.innerHTML='<h2>No matching topics</h2><p>Try another keyword, such as “hole,” “domain,” “degree,” or “intercept.”</p>';progress.textContent='No matches';}
+});
+show(0);
+</script>
+</body>
+</html>
